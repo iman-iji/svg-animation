@@ -7,7 +7,16 @@ import {
   AnimatedIcon,
   AnimatedIconButton,
   BellIcon,
+  CheckIcon,
   HeartIcon,
+  HomeIcon,
+  MailIcon,
+  MenuIcon,
+  SearchIcon,
+  SettingsIcon,
+  StarIcon,
+  UserIcon,
+  XIcon,
 } from "@/components/animated-svg";
 import type { AnimatedIconHandle } from "@/components/animated-svg";
 
@@ -124,12 +133,51 @@ export default function Home() {
           </div>
         </section>
 
+        <section className="border-t border-black/10 py-12">
+          <div className="mb-8">
+            <p className="text-xs uppercase tracking-[0.2em] text-black/35">Icon library</p>
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight">One definition each. Hover, tap, and run.</h2>
+          </div>
+          <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5">
+            <IconTile icon={UserIcon} label="User" />
+            <IconTile icon={SettingsIcon} label="Settings" />
+            <IconTile icon={SearchIcon} label="Search" />
+            <IconTile icon={StarIcon} label="Star" />
+            <IconTile icon={HomeIcon} label="Home" />
+            <IconTile icon={MenuIcon} label="Menu" />
+            <IconTile icon={CheckIcon} label="Check" />
+            <IconTile icon={MailIcon} label="Mail" />
+            <IconTile icon={XIcon} label="Close" />
+            <IconTile icon={HeartIcon} label="Heart" />
+          </div>
+        </section>
+
         <footer className="flex flex-col gap-2 border-t border-black/10 pt-6 text-xs text-black/40 sm:flex-row sm:justify-between">
           <span>Inline SVG · Strict TypeScript · No animation state</span>
           <span>Built for hundreds of icons</span>
         </footer>
       </div>
     </main>
+  );
+}
+
+function IconTile({ icon, label }: { icon: typeof UserIcon; label: string }) {
+  return (
+    <button
+      type="button"
+      aria-label={`${label} icon`}
+      className="flex aspect-square flex-col items-center justify-center gap-3 rounded-2xl border border-black/10 bg-white/50 text-black/60 transition-colors hover:border-[#e2533f]/30 hover:text-[#e2533f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e2533f]"
+    >
+      <AnimatedIcon
+        icon={icon}
+        size={28}
+        mountAnimation="draw"
+        hoverAnimation="wiggle"
+        clickAnimation="pop"
+        className=""
+      />
+      <span className="text-xs font-medium">{label}</span>
+    </button>
   );
 }
 
