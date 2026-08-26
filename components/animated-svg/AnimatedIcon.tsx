@@ -82,6 +82,11 @@ const getCombinedDefinition = (
     getPartAnimation(part, customAnimations),
   );
 
+const isDrawDefinition = (definition: AnimationDefinition): boolean => {
+  const idle = definition.variants.idle as Record<string, unknown> | undefined;
+  return Boolean(idle && typeof idle.strokeDashoffset === "number");
+};
+
 const renderPart = (
   part: IconPart,
   key: string,
@@ -95,15 +100,19 @@ const renderPart = (
     mountAnimation,
     customAnimations,
   );
+  const draw = isDrawDefinition(definition);
 
   return (
     <Component
       key={key}
       {...part.props}
+      strokeDasharray={draw ? 1000 : undefined}
       variants={definition.variants}
       initial={reducedMotion ? "active" : "idle"}
       animate="active"
-      transition={reducedMotion ? { duration: 0 } : definition.transition}
+      transition={
+        reducedMotion ? { duration: 0 } : definition.transition
+      }
       vectorEffect="non-scaling-stroke"
     >
       {part.children?.map((child, childIndex) =>

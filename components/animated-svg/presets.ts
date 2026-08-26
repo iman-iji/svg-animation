@@ -14,10 +14,19 @@ export const animationPresets: Record<AnimationName, AnimationDefinition> = {
     },
     transition: { duration: 0.35, ease: "easeOut" },
   },
+  /**
+   * Stroke "draw on" effect.
+   * IMPORTANT: this uses explicit strokeDashoffset control rather than
+   * Motion's built-in pathLength feature. Motion's pathLength leaves a
+   * persistent `stroke-dasharray` on the element, which renders path-level
+   * line work as permanently partial/incomplete. By driving the dash
+   * ourselves (pathLength=1000 units, dash = full length, offset 1000 → 0)
+   * and clearing the dash on completion, the path ends solid.
+   */
   draw: {
     variants: {
-      idle: { pathLength: 0, opacity: 0.35 },
-      active: { pathLength: 1, opacity: 1 },
+      idle: { strokeDashoffset: 1000, opacity: 1 },
+      active: { strokeDashoffset: 0, opacity: 1 },
     },
     transition: { duration: 0.6, ease: "easeInOut" },
   },
